@@ -11,7 +11,7 @@ const check = (n, ok, d = '') => { console.log((ok ? 'PASS' : 'FAIL') + '  ' + n
 
 // ---- import the real faucet STEP through the file input
 const input = page.locator('input[type=file][accept*=".step"]');
-await input.setInputFiles('C:/Users/salva/OneDrive/Desktop/faucet.STEP');
+await input.setInputFiles(new URL('../public/models/local/faucet.STEP', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 await page.waitForTimeout(12000); // OCCT wasm parse
 
 check('import options dialog appears', (await page.locator('.import-dialog').count()) === 1);
